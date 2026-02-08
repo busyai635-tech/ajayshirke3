@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajay Shirke & Associates | Architecture & Design Pune</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --accent: #b08d57; 
+            --dark: #1a1a1a;
+            --light-bg: #f9f9f9;
+            --white: #ffffff;
+            --text-muted: #666666;
+            --radius: 30px;
+            --shadow: 0 20px 50px rgba(0,0,0,0.06);
+            --pill-bg: rgba(255, 255, 255, 0.85);
+        }
+
+        /* --- BASIC RESET --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        body.menu-open { overflow: hidden; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* --- NEW PILL NAVBAR --- */
+        header {
+            position: fixed;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            z-index: 2000;
+            padding: 0 20px;
+        }
+
+        .nav-pill {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--pill-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 100px;
+            padding: 10px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .logo { text-decoration: none; color: var(--dark); display: flex; align-items: center;}
+        .logo-en { font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: -0.2px; white-space: nowrap; }
+
+        .nav-center { display: none; }
+        .nav-links { display: flex; align-items: center; gap: 25px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-size: 13px; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        .dropdown { position: relative; cursor: pointer; }
+        .dropdown-menu {
+            position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(10px);
+            background: white; min-width: 160px; border-radius: 15px; box-shadow: var(--shadow);
+            padding: 12px; opacity: 0; visibility: hidden; transition: 0.3s; margin-top: 10px;
+        }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0px); }
+        .dropdown-menu a { display: block; padding: 8px 12px; font-size: 12px; border-radius: 8px; color: var(--dark); text-decoration: none; }
+        .dropdown-menu a:hover { background: var(--light-bg); color: var(--accent); }
+
+        .nav-right { display: flex; align-items: center; gap: 15px; }
+        .btn-cta { background: var(--dark); color: white; text-decoration: none; padding: 10px 22px; border-radius: 50px; font-size: 12px; font-weight: 600; transition: 0.3s; white-space: nowrap; }
+        .btn-cta:hover { background: var(--accent); transform: translateY(-2px); }
+
+        .hamburger { display: flex; flex-direction: column; gap: 5px; border: none; background: none; cursor: pointer; padding: 5px; }
+        .hamburger span { width: 22px; height: 2px; background: var(--dark); transition: 0.3s; }
+
+        /* Mobile Overlay */
+        .mobile-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: white; z-index: 1999; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 30px; transform: translateY(-100%); transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1); }
+        .mobile-overlay.active { transform: translateY(0); }
+        .mobile-links { list-style: none; text-align: center; }
+        .mobile-links li { margin: 20px 0; }
+        .mobile-links a { text-decoration: none; color: var(--dark); font-size: 24px; font-weight: 600; }
+
+        /* --- PAGE CONTENT (Existing Structure) --- */
+        .hero { position: relative; padding: 140px 0 60px; }
+        .hero-banner { width: 100%; height: 650px; border-radius: var(--radius); overflow: hidden; position: relative; }
+        .hero-banner img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.85); }
+        .hero-content { position: absolute; top: 50%; left: 60px; transform: translateY(-50%); color: white; max-width: 600px; }
+        .hero h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.1; font-weight: 700; margin-bottom: 25px; }
+        .hero p { font-size: 18px; opacity: 0.9; margin-bottom: 35px; font-weight: 300; }
+
+        /* Floating Stats Card */
+        .floating-info {
+            position: absolute;
+            bottom: -50px;
+            right: 60px;
+            background: var(--white);
+            padding: 45px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            max-width: 420px;
+        }
+        .floating-info h3 { margin-bottom: 10px; font-size: 20px; }
+        .floating-info p { font-size: 14px; color: var(--text-muted); margin-bottom: 25px; }
+
+        .stats-row { display: flex; justify-content: space-between; border-top: 1px solid #eee; padding-top: 20px;}
+        .stat-item h4 { font-size: 26px; color: var(--accent); }
+        .stat-item span { font-size: 10px; text-transform: uppercase; font-weight: 700; color: var(--text-muted); }
+
+        /* --- PORTFOLIO MATCH --- */
+        .portfolio { padding: 120px 0; }
+        .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+        .section-header h2 { font-size: 42px; font-weight: 700; max-width: 500px; line-height: 1.2; }
+        .section-header h2 span { color: var(--accent); }
+        .section-header p { max-width: 400px; color: var(--text-muted); font-size: 14px; }
+
+        .grid-layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px; }
+        .feat-card { border-radius: var(--radius); overflow: hidden; position: relative; height: 500px; box-shadow: var(--shadow); }
+        .feat-card img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .feat-label { position: absolute; bottom: 25px; left: 25px; right: 25px; background: var(--white); padding: 25px; border-radius: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .feat-label h4 { font-size: 18px; }
+        .feat-label span { font-size: 12px; color: var(--accent); font-weight: 600; text-transform: uppercase; }
+
+        .side-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 20px; }
+        .side-img { border-radius: 24px; overflow: hidden; position: relative; }
+        .side-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .side-img:hover img { transform: scale(1.1); }
+
+        /* --- ABOUT (DARK) --- */
+        .about-dark { background: var(--dark); border-radius: 40px; padding: 80px; display: flex; gap: 80px; align-items: center; color: var(--white); margin: 60px 0; }
+        .about-text { flex: 1; }
+        .about-text h2 { font-size: 40px; margin-bottom: 25px; }
+        .about-text h2 span { color: var(--accent); }
+        .about-text p { font-size: 15px; opacity: 0.7; margin-bottom: 20px; }
+        .about-img { flex: 1; height: 450px; border-radius: 30px; overflow: hidden; }
+        .about-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- REVIEWS --- */
+        .reviews { padding: 100px 0; background: var(--light-bg); border-radius: var(--radius); }
+        .review-header { text-align: center; margin-bottom: 60px; }
+        .rating-box { display: flex; align-items: center; justify-content: center; gap: 15px; margin-top: 10px; }
+        .stars { color: #f2b01e; display: flex; gap: 5px; }
+
+        .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .review-card { background: var(--white); padding: 40px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border-bottom: 4px solid var(--accent); }
+        .review-card p { font-style: italic; font-size: 16px; color: #444; margin-bottom: 20px; }
+        .review-card h5 { font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- FOOTER (ALIGNED) --- */
+        footer { 
+            background: #0b0b0b; 
+            color: #888; 
+            padding: 80px 0 30px; 
+            border-radius: 40px 40px 0 0; 
+            width: 100%;
+        }
+
+        .footer-grid { 
+            display: grid; 
+            grid-template-columns: 1fr; 
+            gap: 40px; 
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 { 
+            color: white; 
+            font-size: 12px; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            margin-bottom: 25px; 
+        }
+
+        .footer-logo { 
+            color: white; 
+            font-size: 20px; 
+            font-weight: 700; 
+            margin-bottom: 20px; 
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .footer-col p { 
+            font-size: 14px; 
+            line-height: 1.8; 
+        }
+
+        .footer-links { 
+            list-style: none; 
+        }
+
+        .footer-links li { 
+            margin-bottom: 12px; 
+        }
+
+        .footer-links a { 
+            color: #888; 
+            text-decoration: none; 
+            font-size: 14px; 
+            transition: 0.3s; 
+        }
+
+        .footer-links a:hover { 
+            color: var(--accent); 
+        }
+
+        .contact-item { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            margin-bottom: 15px; 
+            font-size: 14px; 
+        }
+
+        .footer-bottom { 
+            border-top: 1px solid #222; 
+            padding-top: 30px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 20px;
+            align-items: center;
+            text-align: center;
+            font-size: 11px; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+        }
+
+        /* --- RESPONSIVE QUERIES --- */
+        @media (max-width: 1024px) {
+            .hero-banner { height: 500px; }
+            .hero-content { left: 30px; }
+            .floating-info { position: relative; right: auto; bottom: auto; margin: 30px auto; width: 100%; max-width: none; }
+            .grid-layout, .about-dark, .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+            .about-dark { padding: 40px; }
+        }
+
+        @media (min-width: 992px) {
+            .nav-center { display: block; }
+            .hamburger { display: none; }
+            .logo-en { font-size: 16px; }
+            .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 60px; }
+            .footer-bottom { flex-direction: row; justify-content: space-between; text-align: left; }
+        }
+
+        @media (max-width: 991px) {
+            .btn-cta-desktop { display: none; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR REPLACE START -->
+    <header>
+        <nav class="nav-pill">
+            <!-- Left: Logo -->
+            <a href="#" class="logo">
+                <span class="logo-en">Ajay Shirke & Associates</span>
+            </a>
+
+            <!-- Center: Desktop Links -->
+            <div class="nav-center">
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#portfolio">Works</a></li>
+                    <li class="dropdown">
+                        <a>More <i data-lucide="chevron-down" size="14" style="display:inline; vertical-align: middle;"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#reviews">Reviews</a></li>
+                            <li><a href="contact.html">Office</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Right: CTA + Hamburger -->
+            <div class="nav-right">
+                <a href="tel:02026141586" class="btn-cta btn-cta-desktop">Call Us</a>
+                <button class="hamburger" id="hamburger">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="mobile-overlay" id="mobileOverlay">
+        <ul class="mobile-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#portfolio">Works</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+    <!-- NAVBAR REPLACE END -->
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-banner">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=2000" alt="Modern Architecture">
+                <div class="hero-content">
+                    <h1>Building Dreams<br>With Decades of Integrity</h1>
+                    <p>A Pune-based architectural practice delivering thoughtful, functional, and timeless design solutions since 1990.</p>
+                </div>
+            </div>
+
+            <!-- Business Stats Card -->
+            <div class="floating-info">
+                <h3>Our Architecture Studio</h3>
+                <p>We provide total design solutions with an experienced staff dedicated to conceptual excellence.</p>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <h4>30+</h4>
+                        <span>Years Exp.</span>
+                    </div>
+                    <div class="stat-item">
+                        <h4>4.6</h4>
+                        <span>User Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <h4>Pune</h4>
+                        <span>Headquarters</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="portfolio">
+            <div class="section-header">
+                <h2>Defining Pune's <span>Urban Landscape</span></h2>
+                <p>From luxury residences to commercial landmarks, we focus on clarity, efficiency, and long-term value.</p>
+            </div>
+
+            <div class="grid-layout">
+                <div class="feat-card">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200" alt="Luxury Villa">
+                    <div class="feat-label">
+                        <h4>The Pavilion Residence</h4>
+                        <span>Residential</span>
+                    </div>
+                </div>
+                <div class="side-grid">
+                    <div class="side-img"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=600" alt="Interior"></div>
+                    <div class="side-img"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=600" alt="Office"></div>
+                    <div class="side-img"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=800" alt="Modern Structure"></div>
+                    <div class="side-img"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=600" alt="Glass Building"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Dark Section -->
+        <section id="about" class="about-dark">
+            <div class="about-text">
+                <h2>About <span>The Studio</span></h2>
+                <p>Ajay Shirke & Associates is a premier architectural firm located in Pune. We take pride in delivering a "Total Solution" approach, bridging the gap between artistic vision and practical engineering.</p>
+                <p>Our team specializes in creating spaces that breathe, ensuring every detail reflects the client's aspirations while adhering to the highest standards of integrity and planning.</p>
+            </div>
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&q=80&w=1200" alt="Studio Image">
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section id="reviews" class="reviews">
+            <div class="review-header">
+                <h2>Client <span>Testimonials</span></h2>
+                <div class="rating-box">
+                    <div class="stars">
+                        <i data-lucide="star" style="fill: currentColor;"></i>
+                        <i data-lucide="star" style="fill: currentColor;"></i>
+                        <i data-lucide="star" style="fill: currentColor;"></i>
+                        <i data-lucide="star" style="fill: currentColor;"></i>
+                        <i data-lucide="star" style="fill: rgba(242, 176, 30, 0.4);"></i>
+                    </div>
+                    <strong>4.6 / 5.0</strong>
+                    <span style="color: #888;">(30 Google Reviews)</span>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="review-grid">
+                    <div class="review-card">
+                        <p>“Total Solution 👍 with good experienced staff 🙏”</p>
+                        <h5>Support AVXellence</h5>
+                    </div>
+                    <div class="review-card">
+                        <p>“Best meeting done, good architect”</p>
+                        <h5>Hemant Barve</h5>
+                    </div>
+                    <div class="review-card">
+                        <p>“Great ideas and concepts”</p>
+                        <h5>Sufi Memon</h5>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <span class="footer-logo">Ajay Shirke & Associates</span>
+                    <p>Delivering architectural solutions in Pune for over three decades, bridging vision and engineering.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>The Office</h4>
+                    <p>Office 210, Ashoka Pavilion,<br>Dr Baba Saheb Ambedkar Road,<br>Pune – 411001</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="contact-item"><i data-lucide="phone" size="14"></i> 020 2614 1586</div>
+                    <div class="contact-item"><i data-lucide="clock" size="14"></i> Mon-Sat: 10:00 AM — 6:00 PM</div>
+                </div>
+                <div class="footer-col">
+                    <h4>Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#portfolio">Works</a></li>
+                        <li><a href="#about">Studio</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                        <li><a href="tel:02026141586">Call Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 Ajay Shirke & Associates</span>
+                <span>Architecture Excellence in Pune</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Start Lucide Icons
+        lucide.createIcons();
+
+        // New Navbar Logic
+        const hamburger = document.getElementById('hamburger');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const body = document.body;
+
+        hamburger.addEventListener('click', () => {
+            mobileOverlay.classList.toggle('active');
+            body.classList.toggle('menu-open');
+            
+            // Animation for hamburger spans
+            const spans = hamburger.querySelectorAll('span');
+            if(mobileOverlay.classList.contains('active')) {
+                spans[0].style.transform = "translateY(7px) rotate(45deg)";
+                spans[1].style.opacity = "0";
+                spans[2].style.transform = "translateY(-7px) rotate(-45deg)";
+            } else {
+                spans[0].style.transform = "none";
+                spans[1].style.opacity = "1";
+                spans[2].style.transform = "none";
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileOverlay.classList.remove('active');
+                body.classList.remove('menu-open');
+                const spans = hamburger.querySelectorAll('span');
+                spans[0].style.transform = "none";
+                spans[1].style.opacity = "1";
+                spans[2].style.transform = "none";
+            });
+        });
+
+        // Resize Listener
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 992 && mobileOverlay.classList.contains('active')) {
+                mobileOverlay.classList.remove('active');
+                body.classList.remove('menu-open');
+                const spans = hamburger.querySelectorAll('span');
+                spans[0].style.transform = "none";
+                spans[1].style.opacity = "1";
+                spans[2].style.transform = "none";
+            }
+        });
+    </script>
+</body>
+</html>```

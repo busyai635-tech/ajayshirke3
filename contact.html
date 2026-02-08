@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Ajay Shirke & Associates</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --accent: #b08d57; 
+            --dark: #1a1a1a;
+            --light-bg: #f9f9f9;
+            --white: #ffffff;
+            --text-muted: #666666;
+            --radius: 30px;
+            --shadow: 0 20px 50px rgba(0,0,0,0.06);
+            --pill-bg: rgba(255, 255, 255, 0.85);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        body.menu-open { overflow: hidden; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        header {
+            position: fixed;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            z-index: 2000;
+            padding: 0 20px;
+        }
+
+        .nav-pill {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--pill-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 100px;
+            padding: 10px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .logo { text-decoration: none; color: var(--dark); display: flex; align-items: center;}
+        .logo-en { font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: -0.2px; white-space: nowrap; }
+
+        .nav-center { display: none; }
+        .nav-links { display: flex; align-items: center; gap: 25px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-size: 13px; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        .dropdown { position: relative; cursor: pointer; }
+        .dropdown-menu {
+            position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(10px);
+            background: white; min-width: 160px; border-radius: 15px; box-shadow: var(--shadow);
+            padding: 12px; opacity: 0; visibility: hidden; transition: 0.3s; margin-top: 10px;
+        }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0px); }
+        .dropdown-menu a { display: block; padding: 8px 12px; font-size: 12px; border-radius: 8px; color: var(--dark); text-decoration: none; }
+        .dropdown-menu a:hover { background: var(--light-bg); color: var(--accent); }
+
+        .nav-right { display: flex; align-items: center; gap: 15px; }
+        .btn-cta { background: var(--dark); color: white; text-decoration: none; padding: 10px 22px; border-radius: 50px; font-size: 12px; font-weight: 600; transition: 0.3s; white-space: nowrap; }
+        .btn-cta:hover { background: var(--accent); transform: translateY(-2px); }
+
+        .hamburger { display: flex; flex-direction: column; gap: 5px; border: none; background: none; cursor: pointer; padding: 5px; }
+        .hamburger span { width: 22px; height: 2px; background: var(--dark); transition: 0.3s; }
+
+        .mobile-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: white; z-index: 1999; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 30px; transform: translateY(-100%); transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1); }
+        .mobile-overlay.active { transform: translateY(0); }
+        .mobile-links { list-style: none; text-align: center; }
+        .mobile-links li { margin: 20px 0; }
+        .mobile-links a { text-decoration: none; color: var(--dark); font-size: 24px; font-weight: 600; }
+
+        .contact-hero { position: relative; padding: 140px 0 60px; }
+        .contact-banner { 
+            width: 100%; 
+            height: 400px; 
+            border-radius: var(--radius); 
+            overflow: hidden; 
+            position: relative; 
+            background: #222;
+        }
+        .contact-banner img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6); }
+        .contact-hero-content { 
+            position: absolute; 
+            top: 50%; 
+            left: 50%; 
+            transform: translate(-50%, -50%); 
+            color: white; 
+            text-align: center; 
+            width: 90%;
+        }
+        .contact-hero h1 { font-size: 42px; font-weight: 700; margin-bottom: 10px; }
+        .contact-hero p { font-size: 18px; opacity: 0.9; font-weight: 300; }
+
+        .contact-section { padding: 80px 0; }
+        .contact-grid { display: block; }
+
+        .form-container { 
+            background: var(--white); 
+            padding: 50px; 
+            border-radius: var(--radius); 
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .form-header { margin-bottom: 35px; }
+        .form-header h2 { font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+        .form-header p { color: var(--text-muted); font-size: 15px; }
+
+        .contact-form { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); padding-left: 5px; }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 18px 25px;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 14px;
+            background: #fafafa;
+            transition: 0.3s;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: var(--white);
+            box-shadow: 0 5px 15px rgba(176, 141, 87, 0.05);
+        }
+        .btn-submit {
+            background: var(--dark);
+            color: var(--white);
+            border: none;
+            padding: 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .btn-submit:hover { background: var(--accent); transform: translateY(-2px); }
+
+        .map-section { padding-bottom: 100px; }
+        .map-wrapper { 
+            width: 100%; 
+            height: 450px; 
+            border-radius: var(--radius); 
+            overflow: hidden; 
+            box-shadow: var(--shadow);
+            border: 1px solid #f0f0f0;
+        }
+        .map-wrapper iframe { width: 100%; height: 100%; border: 0; }
+
+        footer { background: #0b0b0b; color: #888; padding: 80px 0 30px; border-radius: 40px 40px 0 0; width: 100%; }
+        .footer-grid { display: grid; grid-template-columns: 1fr; gap: 40px; margin-bottom: 60px; }
+        .footer-col h4 { color: white; font-size: 13px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 25px; }
+        .footer-logo { color: white; font-size: 20px; font-weight: 700; margin-bottom: 20px; display: block; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: #888; text-decoration: none; font-size: 14px; transition: 0.3s; }
+        .footer-links a:hover { color: var(--accent); padding-left: 5px; }
+        .footer-bottom { border-top: 1px solid #222; padding-top: 30px; display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+
+        @media (min-width: 768px) {
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 992px) {
+            .nav-center { display: block; }
+            .hamburger { display: none; }
+            .contact-hero h1 { font-size: 56px; }
+            .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; }
+            .footer-bottom { flex-direction: row; justify-content: space-between; text-align: left; }
+            .contact-form { grid-template-columns: 1fr 1fr; }
+            .full-width { grid-column: span 2; }
+        }
+        
+        @media (max-width: 600px) {
+            .form-container { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="nav-pill">
+            <a href="index.html" class="logo">
+                <span class="logo-en">Ajay Shirke & Associates</span>
+            </a>
+            <div class="nav-center">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#portfolio">Works</a></li>
+                    <li class="dropdown">
+                        <a>More <i data-lucide="chevron-down" size="14" style="display:inline; vertical-align: middle;"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html#reviews">Reviews</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <a href="tel:02026141586" class="btn-cta btn-cta-desktop">Call Us</a>
+                <button class="hamburger" id="hamburger">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="mobile-overlay" id="mobileOverlay">
+        <ul class="mobile-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#portfolio">Works</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+
+    <main>
+        <section class="contact-hero container">
+            <div class="contact-banner">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=2000" alt="Office Background">
+                <div class="contact-hero-content">
+                    <h1>Get In Touch</h1>
+                    <p>Collaborate with Pune's leading architectural experts.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section container">
+            <div class="contact-grid">
+                <div class="form-container">
+                    <div class="form-header">
+                        <h2>Send a Message</h2>
+                        <p>Have a project in mind? Let's build something exceptional together.</p>
+                    </div>
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Phone Number</label>
+                            <input type="tel" placeholder="+91 00000 00000">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>How can we help?</label>
+                            <textarea rows="5" placeholder="Tell us about your project..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit full-width">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="map-section container">
+            <div class="map-wrapper">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.986345244195!2d73.87441587597144!3d18.52945286889704!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c0602f06856d%3A0xf6f6918d3600f6b4!2sAshoka%20Pavilion!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <span class="footer-logo">Ajay Shirke & Associates</span>
+                    <p>Delivering architectural solutions in Pune for over three decades, bridging vision and engineering.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>The Office</h4>
+                    <p>Office 210, Ashoka Pavilion,<br>Dr Baba Saheb Ambedkar Road,<br>Pune – 411001</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>020 2614 1586<br>Mon-Sat: 10:00 AM — 6:00 PM</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#portfolio">Works</a></li>
+                        <li><a href="index.html#about">Studio</a></li>
+                        <li><a href="index.html#reviews">Reviews</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 Ajay Shirke & Associates</span>
+                <span>Architecture Excellence in Pune</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const hamburger = document.getElementById('hamburger');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const body = document.body;
+
+        hamburger.addEventListener('click', () => {
+            mobileOverlay.classList.toggle('active');
+            body.classList.toggle('menu-open');
+            const spans = hamburger.querySelectorAll('span');
+            if(mobileOverlay.classList.contains('active')) {
+                spans[0].style.transform = "translateY(7px) rotate(45deg)";
+                spans[1].style.opacity = "0";
+                spans[2].style.transform = "translateY(-7px) rotate(-45deg)";
+            } else {
+                spans[0].style.transform = "none";
+                spans[1].style.opacity = "1";
+                spans[2].style.transform = "none";
+            }
+        });
+    </script>
+</body>
+</html>
