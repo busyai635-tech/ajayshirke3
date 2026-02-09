@@ -241,26 +241,48 @@
             letter-spacing: 1px; 
         }
 
-        /* --- RESPONSIVE QUERIES --- */
-        @media (max-width: 1024px) {
-            .hero-banner { height: 500px; }
-            .hero-content { left: 30px; }
-            .floating-info { position: relative; right: auto; bottom: auto; margin: 30px auto; width: 100%; max-width: none; }
-            .grid-layout, .about-dark, .footer-grid { grid-template-columns: 1fr; gap: 40px; }
-            .about-dark { padding: 40px; }
-        }
+       @media (max-width: 1024px) {
+    .hero-banner { height: 500px; }
+    .hero-content { left: 30px; }
+    .floating-info { position: relative; right: auto; bottom: auto; margin: 30px auto; width: 100%; max-width: none; }
+    
+    /* FIX: About Section Mobile Layout */
+    .about-dark { 
+        flex-direction: column; /* Force items to stack vertically */
+        padding: 50px 24px; 
+        gap: 40px; 
+        margin: 40px 0;
+        align-items: flex-start; /* Aligns text and image to the left */
+    }
+    
+    .about-text, .about-img {
+        flex: none; /* Disables the 50/50 split */
+        width: 100%; /* Makes both text and image take full width */
+    }
 
-        @media (min-width: 992px) {
-            .nav-center { display: block; }
-            .hamburger { display: none; }
-            .logo-en { font-size: 16px; }
-            .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 60px; }
-            .footer-bottom { flex-direction: row; justify-content: space-between; text-align: left; }
-        }
+    .about-img { 
+        height: 350px; /* Fixed height for mobile to prevent distortion */
+        border-radius: 20px;
+    }
 
-        @media (max-width: 991px) {
-            .btn-cta-desktop { display: none; }
-        }
+    /* Keep grid fixes for other sections */
+    .grid-layout, .footer-grid { 
+        grid-template-columns: 1fr; 
+        gap: 40px; 
+    }
+}
+
+@media (min-width: 992px) {
+    .nav-center { display: block; }
+    .hamburger { display: none; }
+    .logo-en { font-size: 16px; }
+    .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 60px; }
+    .footer-bottom { flex-direction: row; justify-content: space-between; text-align: left; }
+}
+
+@media (max-width: 991px) {
+    .btn-cta-desktop { display: none; }
+}
 
     </style>
 </head>
